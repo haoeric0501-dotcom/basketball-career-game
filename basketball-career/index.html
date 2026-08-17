@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>籃球生涯模擬器 - 傳奇之路</title>
+    <meta name="description" content="免費線上籃球生涯模擬器。自由加點、解鎖專屬徽章、管理教練信任度與社群輿論風向、挑戰三選一高風險抉擇、爭奪總冠軍戒指與歷史 GOAT 地位。">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 1. 創建球員介面 -->
+    <div id="creation-screen" class="screen container">
+        <div class="card glass-panel">
+            <h1 class="glow-text">🏀 BASKETBALL CAREER</h1>
+            <p class="subtitle">從台灣高中出發，挑戰世界最高殿堂與 GOAT 王座</p>
+            
+            <div class="input-group">
+                <label>球員姓名</label>
+                <input type="text" id="player-name" placeholder="例如：Howard">
+            </div>
+
+            <div class="input-group">
+                <label>球衣背號</label>
+                <input type="number" id="player-number" min="0" max="99" value="23">
+            </div>
+
+            <div class="input-group">
+                <label>場上位置</label>
+                <select id="player-position">
+                    <option value="PG">控球後衛 (PG) - 組織與外線核心</option>
+                    <option value="SG">得分後衛 (SG) - 頂級得分手</option>
+                    <option value="SF">小前鋒 (SF) - 全能身手</option>
+                    <option value="PF">大前鋒 (PF) - 禁區對抗與籃板</option>
+                    <option value="C">中鋒 (C) - 禁區防守巨塔</option>
+                </select>
+            </div>
+
+            <button id="start-game-btn" class="btn-primary">開啟傳奇生涯</button>
+        </div>
+    </div>
+
+    <!-- 2. 遊戲主介面 -->
+    <div id="game-screen" class="screen container" style="display: none;">
+        <header class="game-header glass-panel">
+            <div>
+                <h2 id="display-info" class="glow-text">球員資訊</h2>
+                <div id="team-info">當前球隊：<span id="current-team" class="highlight">台灣高中代表隊</span></div>
+            </div>
+            <div class="header-right">
+                <div class="week-badge">第 <span id="week-num">1</span> 週</div>
+                <div class="status-mini">體力：<span id="energy-val">100</span>% | 教練信任：<span id="trust-val">50</span>%</div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <!-- 左側：能力值與榮譽 -->
+            <section class="panel glass-panel">
+                <h3>⚡ 能力值與訓練</h3>
+                <div class="points-banner">剩餘點數：<span id="training-points" class="glow-number">5</span></div>
+                
+                <div class="stats-list">
+                    <div class="stat-row">
+                        <span>三分球 (3PT)</span>
+                        <div class="stat-right">
+                            <span id="stat-three" class="stat-val">0</span>
+                            <button class="btn-add" onclick="upgradeStat('three')">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span>切入得分 (LAY)</span>
+                        <div class="stat-right">
+                            <span id="stat-layup" class="stat-val">0</span>
+                            <button class="btn-add" onclick="upgradeStat('layup')">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span>傳球組織 (PAS)</span>
+                        <div class="stat-right">
+                            <span id="stat-passing" class="stat-val">0</span>
+                            <button class="btn-add" onclick="upgradeStat('passing')">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span>籃板防守 (REB)</span>
+                        <div class="stat-right">
+                            <span id="stat-rebound" class="stat-val">0</span>
+                            <button class="btn-add" onclick="upgradeStat('rebound')">+</button>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span>體能速度 (SPD)</span>
+                        <div class="stat-right">
+                            <span id="stat-speed" class="stat-val">0</span>
+                            <button class="btn-add" onclick="upgradeStat('speed')">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 15px;">🏅 徽章與榮譽櫃</h3>
+                <div id="badge-container" class="badge-box">
+                    <span class="no-badge">尚無解鎖徽章</span>
+                </div>
+                <div id="trophy-box" style="margin-top: 10px; font-size: 13px; color: #fbbf24;">
+                    💍 冠軍戒指：0 | 🏆 FMVP：0
+                </div>
+            </section>
+
+            <!-- 右側：劇情、社群與賽事 -->
+            <section class="panel glass-panel">
+                <h3>📖 賽事、動態與社群風向</h3>
+                
+                <!-- 社群動態推播欄 -->
+                <div id="social-feed" class="social-box">
+                    💬 籃球社群：「聽說今年高中部來了一個怪物新人，不知道能不能打出來？」
+                </div>
+
+                <div id="story-box" class="story-box" style="margin-top: 10px;">
+                    點擊下方按鈕開始你的第一場訓練與生涯賽程...
+                </div>
+
+                <div class="action-buttons" style="margin-top: 15px;">
+                    <button id="next-week-btn" class="btn-primary">🏀 進行本週賽事與高風險抉擇</button>
+                    <div class="sub-actions" style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button onclick="restPlayer()" class="btn-secondary" style="flex: 1;">🛌 安排休養</button>
+                        <button onclick="commercialActivity()" class="btn-secondary" style="flex: 1;">💰 商業活動</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- 合約談判彈窗 -->
+    <div id="contract-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-panel">
+            <h2>📝 合約年 - 球隊報價</h2>
+            <p id="contract-desc">表現亮眼，以下球隊向你遞出合約：</p>
+            <div id="offer-list" class="offer-list" style="margin: 20px 0;"></div>
+        </div>
+    </div>
+
+    <!-- 天賦風格解鎖彈窗 -->
+    <div id="archetype-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-panel">
+            <h2>⭐ 解鎖專屬球星風格！</h2>
+            <p>你的核心能力已突破 90，請選擇你的打法流派：</p>
+            <div id="archetype-list" style="margin: 20px 0; display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
